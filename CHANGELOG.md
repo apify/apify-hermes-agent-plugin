@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+<!-- git-cliff-unreleased-start -->
+
+<!-- git-cliff-unreleased-end -->
+
+## [0.1.6](https://github.com/apify/apify-hermes-agent-plugin/releases/tag/v0.1.6) (2026-12-03)
+
+### 🚀 Features
+
+- Switch web search backend to the Web Search Actor ([#20](https://github.com/apify/apify-hermes-agent-plugin/pull/20)) ([5bf5b74](https://github.com/apify/apify-hermes-agent-plugin/commit/5bf5b742111a9564e07a7d802df1322a41e9c122)) by [@JanHranicky](https://github.com/JanHranicky), closes [#19](https://github.com/apify/apify-hermes-agent-plugin/issues/19)
+- Fit the actor-routing skill description into Hermes' skill index ([#28](https://github.com/apify/apify-hermes-agent-plugin/pull/28)) ([df4083d](https://github.com/apify/apify-hermes-agent-plugin/commit/df4083ded37463ba3f90d49cdc8d92409dd0b7f3)) by [@JanHranicky](https://github.com/JanHranicky), closes [#21](https://github.com/apify/apify-hermes-agent-plugin/issues/21)
+- Add E-commerce Actors and web search setup to the actor-routing skill ([#29](https://github.com/apify/apify-hermes-agent-plugin/pull/29)) ([3f370a7](https://github.com/apify/apify-hermes-agent-plugin/commit/3f370a7e286783a6e226f115e4c683d40fd29541)) by [@JanHranicky](https://github.com/JanHranicky)
+
+### 🐛 Bug Fixes
+
+- Return apify_collect results as plain JSON ([#25](https://github.com/apify/apify-hermes-agent-plugin/pull/25)) ([3ff3fe0](https://github.com/apify/apify-hermes-agent-plugin/commit/3ff3fe069ec3a3bd17281405606e335ba2010635)) by [@JanHranicky](https://github.com/JanHranicky), closes [#23](https://github.com/apify/apify-hermes-agent-plugin/issues/23)
+
 ## [0.1.5](https://github.com/apify/apify-hermes-agent-plugin/releases/tag/v0.1.5) (2026-10-05)
 
 ### 🚀 Features
