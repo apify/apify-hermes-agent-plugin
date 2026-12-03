@@ -1,5 +1,5 @@
 name: apify
-version: "0.1.5"
+version: "0.1.6"
 description: 'Scrape social media, Google Maps, search results, and websites with thousands of
   ready-to-run Apify Actors, plus web search and fetch.'
 author: Apify
