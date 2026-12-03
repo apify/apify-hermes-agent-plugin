@@ -2,13 +2,14 @@
 name: actor-routing
 description: >-
   Curated Actor picks for common scraping tasks (Instagram, Facebook, TikTok,
-  YouTube, Google Maps, and more). Load before calling apify_discover for a
-  task that might already be covered by the table below.
+  YouTube, Google Maps, and more), plus how to make Apify the backend for
+  web_search and web_extract. Load before calling apify_discover for a task
+  that might already be covered by the table below.
 version: 1.0.0
 author: Apify
 metadata:
   hermes:
-    tags: [apify, web-scraping, data-extraction, social-media]
+    tags: [apify, web-scraping, data-extraction, social-media, web-search]
     related_skills: []
 ---
 
@@ -26,6 +27,26 @@ Never call `apify_discover` in query mode for tasks listed in the routing
 table below — use the exact actor ID directly with `apify_start`. Still call
 `apify_discover({"actor_id": "..."})` first if you haven't run that actor
 before, or need its input schema.
+
+## Web Search and Page Extraction
+
+This plugin also registers `apify` as a backend for Hermes' built-in
+`web_search` and `web_extract` tools. Search returns Google results (title,
+URL, snippet). Extract returns a page's full content as Markdown or HTML. Both
+use the existing `APIFY_API_TOKEN`, so there is nothing else to set up.
+
+If the user asks to use Apify for web search or page fetching, run:
+
+```bash
+hermes config set web.search_backend apify
+hermes config set web.extract_backend apify
+```
+
+Hermes picks the backend on every call, so the change applies right away.
+
+Searches default to the US and English. To change that, set
+`APIFY_WEB_SEARCH_COUNTRY` (ISO 3166-1 alpha-2, e.g. `DE`) and
+`APIFY_WEB_SEARCH_LANGUAGE` (ISO 639-1, e.g. `de`) in `~/.hermes/.env`.
 
 ## Actor Routing Table
 
@@ -181,6 +202,15 @@ before, or need its input schema.
 | tri_angle~cargurus-zipcode-search-scraper | apify | CarGurus listings |
 | tri_angle~carmax-zipcode-search-scraper | apify | Carmax listings |
 
+## E-commerce
+
+| Actor | Tier | Best for |
+|-------|------|----------|
+| apify~e-commerce-scraping-tool | apify | any store by URL; keyword search on Amazon, eBay, Walmart, Alza, Allegro, 80+ retailers |
+| junglee~Amazon-crawler | apify | Amazon products and offers |
+| tri_angle~e-commerce-product-matching-tool | apify | same product across stores |
+| zen-studio~aliexpress-scraper | community | AliExpress products |
+
 ## SEO tools
 
 | Actor | Tier | Best for |
@@ -215,7 +245,6 @@ before, or need its input schema.
 | tri_angle~truth-scraper | apify | Truth Social |
 | tri_angle~social-media-finder | apify | cross-platform search |
 | tri_angle~website-changes-detector | apify | website monitoring |
-| tri_angle~e-commerce-product-matching-tool | apify | product matching |
 | trudax~reddit-scraper-lite | community | Reddit posts |
 | janbuchar~github-contributors-scraper | community | GitHub contributors |
 
@@ -225,7 +254,6 @@ before, or need its input schema.
 |-------|------|----------|
 | apify~social-media-leads-analyzer | apify | emails from websites |
 | apify~social-media-hashtag-research | apify | cross-platform hashtags |
-| apify~e-commerce-scraping-tool | apify | product data enrichment |
 | vdrmota~contact-info-scraper | community | contact extraction |
 | code_crafter~leads-finder | community | B2B leads |
 
