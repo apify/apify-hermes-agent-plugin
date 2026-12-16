@@ -1,0 +1,31 @@
+# Which workflows may get GitHub App tokens for this repository through apify/actions/get-github-app-token.
+# Read from the default branch by https://github.com/apify/github-app-oidc-server, see its README for the format.
+# apify-open-source-release-bot has no organization permissions; every rule still lists explicit `permissions` to keep it narrow.
+version: 1
+apps:
+  apify-open-source-release-bot:
+    # Commits the version bump and changelog of a release to main.
+    - workflow: .github/workflows/publish.yml
+      refs:
+        - refs/heads/main
+      environments:
+        - automation
+      events:
+        - workflow_dispatch
+      permissions:
+        contents: write
+
+    # apify-plugins-internal's sync pushes the generated plugin content to the apify-plugins-sync/<target> branch,
+    # and opens, updates or closes the sync pull request.
+    - repository: apify/apify-plugins-internal
+      workflow: .github/workflows/sync-platforms.yml
+      refs:
+        - refs/heads/main
+      environments:
+        - automation
+      events:
+        - push
+        - workflow_dispatch
+      permissions:
+        contents: write
+        pull_requests: write
